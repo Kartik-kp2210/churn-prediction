@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Prediction AI</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
+        integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+    <!-- Allow static fetching if static directory is used, otherwise inline or direct load -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="container">
+            <div class="header-container">
+                <h1>AI Churn Predictor</h1>
+                <p>Advanced Customer Retention Analytics powered by XGBoost</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-7 mb-4">
+                    <div class="glass-panel">
+                        <h4 class="mb-4" style="font-weight: 600; color: white;">Customer Attributes</h4>
+                        <form action="{{ url_for('predict')}}" method="post">
+                            <div class="row">
+                                <div class="col-md-6 mb-3 form-group">
+                                    <label for="CreditScore">Credit Score</label>
+                                    <input type="number" min="300" max="850" required class="form-control" id="CreditScore" name="creditScore" placeholder="e.g. 600">
+                                </div>
+                                <div class="col-md-6 mb-3 form-group">
+                                    <label for="Geography">Country</label>
+                                    <select name="geography" required class="form-select w-100 form-control" id="Geography">
+                                        <option disabled selected value> -- Select Region -- </option>
+                                        <option value="France">France</option>
+                                        <option value="Germany">Germany</option>
+                                        <option value="Spain">Spain</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3 form-group">
+                                    <label for="gender">Gender</label>
+                                    <select name="gender" required class="form-select w-100 form-control" id="gender">
+                                        <option disabled selected value> -- Select Gender -- </option>
+                                        <option value="Female">Female</option>
+                                        <option value="Male">Male</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3 form-group">
+                                    <label for="Age">Age</label>
+                                    <input type="number" required min="18" max="92" class="form-control" id="Age" name="age" placeholder="25">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3 form-group">
+                                    <label for="Tenure">Tenure (Years)</label>
+                                    <input type="number" required min="0" max="10" class="form-control" id="Tenure" name="tenure" placeholder="3">
+                                </div>
+                                <div class="col-md-6 mb-3 form-group">
+                                    <label for="Balance">Account Balance</label>
+                                    <input type="number" step="any" required min="0" class="form-control" id="Balance" name="balance" placeholder="0.00">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3 form-group">
+                                    <label for="NumofProducts">Active Products</label>
+                                    <select name="numofproducts" required class="form-select w-100 form-control" id="NumofProducts">
+                                        <option disabled selected value> -- Select Quantity -- </option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3 form-group">
+                                    <label for="HasCrCard">Credit Card Holder</label>
+                                    <select name="hascrcard" required class="form-select w-100 form-control" id="HasCrCard">
+                                        <option disabled selected value> -- Status -- </option>
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3 form-group">
+                                    <label for="isActiveMember">Active Member Status</label>
+                                    <select name="isactivemember" required class="form-select w-100 form-control" id="isActiveMember">
+                                        <option disabled selected value> -- Status -- </option>
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3 form-group">
+                                    <label for="EstimatedSalary">Estimated Salary</label>
+                                    <input type="number" min="0" step="any" required class="form-control" id="EstimatedSalary" name="estimatedsalary" placeholder="50000">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary-custom mt-3">Analyze Customer</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    {% if maind['prediction'] %}
+                    <div class="glass-panel text-center">
+                        <h4 style="font-weight: 600; color: white;">Analysis Result</h4>
+                        
+                        <div class="gauge-container">
+                            <div class="gauge-value {{ maind['tier_class'] }}">
+                                {{ maind['churn_probability'] }}%
+                            </div>
+                            <div class="gauge-label {{ maind['tier_class'] }}">
+                                {{ maind['risk_tier'] }}
+                            </div>
+                            <div class="mt-2" style="font-size: 0.9rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em;">
+                                Prediction: <strong style="color: white;">{{ maind['prediction'] }}</strong>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill {% if maind['tier_class'] == 'risk-low' %}fill-low{% elif maind['tier_class'] == 'risk-medium' %}fill-medium{% else %}fill-high{% endif %}" style="width: {{ maind['churn_probability'] }}%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; text-align: left; margin-bottom: 0.5rem;">Input Context</p>
+                            <table class="data-table">
+                                <tbody>
+                                    {% for k, v in maind['customer'].items() %}
+                                    <tr>
+                                        <td>{{ k }}</td>
+                                        <td>{{ v }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="glass-panel d-flex align-items-center justify-content-center" style="height: 100%; min-height: 400px; border: 1px dashed rgba(255,255,255,0.2);">
+                        <div class="text-center">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                            <p style="color: var(--text-secondary);">Awaiting customer data<br>for model inference...</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

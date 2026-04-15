@@ -1,0 +1,109 @@
+<mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    
+    <!-- Nodes -->
+    <mxCell id="DataCollection" value="Data Collection&#10;(Kaggle Dataset)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1" vertex="1" parent="1">
+      <mxGeometry x="340" y="40" width="140" height="60" as="geometry" />
+    </mxCell>
+    
+    <mxCell id="Preprocessing" value="Data Preprocessing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1" vertex="1" parent="1">
+      <mxGeometry x="340" y="140" width="140" height="60" as="geometry" />
+    </mxCell>
+    
+    <mxCell id="RemoveCols" value="Remove Irrelevant&#10;Columns" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+      <mxGeometry x="220" y="240" width="120" height="60" as="geometry" />
+    </mxCell>
+    
+    <mxCell id="Encoding" value="Encode Categorical&#10;Variables" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+      <mxGeometry x="480" y="240" width="120" height="60" as="geometry" />
+    </mxCell>
+    
+    <mxCell id="FeatureScaling" value="Feature Scaling &amp;&#10;Selection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1" vertex="1" parent="1">
+      <mxGeometry x="340" y="340" width="140" height="60" as="geometry" />
+    </mxCell>
+    
+    <mxCell id="TrainTestSplit" value="Train-Test Split&#10;(70% Train, 30% Test)" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="325" y="440" width="170" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ModelTraining" value="Model Training&#10;(XGBoost Algorithm)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1" vertex="1" parent="1">
+      <mxGeometry x="340" y="540" width="140" height="80" as="geometry" />
+    </mxCell>
+    
+    <mxCell id="Serialization" value="Model Serialization&#10;(.sav Object)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+      <mxGeometry x="355" y="660" width="110" height="80" as="geometry" />
+    </mxCell>
+    
+    <mxCell id="FlaskBackend" value="Flask App Backend&#10;(app.py)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="340" y="780" width="140" height="60" as="geometry" />
+    </mxCell>
+    
+    <mxCell id="WebUI" value="Web UI Deployment&#10;(Glassmorphism)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1" vertex="1" parent="1">
+      <mxGeometry x="340" y="880" width="140" height="60" as="geometry" />
+    </mxCell>
+
+    <!-- Edges -->
+    <mxCell id="Edge1" edge="1" parent="1" source="DataCollection" target="Preprocessing">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    
+    <mxCell id="Edge2" edge="1" parent="1" source="Preprocessing" target="RemoveCols">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="410" y="210" />
+          <mxPoint x="280" y="210" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    
+    <mxCell id="Edge3" edge="1" parent="1" source="Preprocessing" target="Encoding">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="410" y="210" />
+          <mxPoint x="540" y="210" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    
+    <mxCell id="Edge4" edge="1" parent="1" source="RemoveCols" target="FeatureScaling">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="280" y="320" />
+          <mxPoint x="410" y="320" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    
+    <mxCell id="Edge5" edge="1" parent="1" source="Encoding" target="FeatureScaling">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="540" y="320" />
+          <mxPoint x="410" y="320" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    
+    <mxCell id="Edge6" edge="1" parent="1" source="FeatureScaling" target="TrainTestSplit">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    
+    <mxCell id="Edge7" edge="1" parent="1" source="TrainTestSplit" target="ModelTraining">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    
+    <mxCell id="Edge8" edge="1" parent="1" source="ModelTraining" target="Serialization">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    
+    <mxCell id="Edge9" edge="1" parent="1" source="Serialization" target="FlaskBackend">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="Edge10" edge="1" parent="1" source="FlaskBackend" target="WebUI">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    
+  </root>
+</mxGraphModel>

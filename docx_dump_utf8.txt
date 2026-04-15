@@ -1,0 +1,269 @@
+A MINI PROJECT REPORT 
+On 
+Churn Modelling using XGBoost
+ 
+Submitted in partial fulfillment of the requirement of University of Mumbai for the Course 
+ 
+AI For Financial and Banking Applications 
+In 
+Department of CSE-AIML (SEM VIII) 
+ 
+Submitted By 
+Kartik Parmar 
+Pratham Patange 
+Niraj Patel
+ 
+ 
+ 
+Subject Incharge 
+Prof.Priyanka Patil 
+ 
+ 
+ 
+Department Of CSE-AIML 
+A. P. SHAH INSTITUTE OF TECHNOLOGY 
+THANE – 400 615 
+UNIVERSITY OF MUMBAI 
+Academic Year 2025 – 2026
+ 
+Department of CSE-AIML 
+                                      A. P. Shah Institute of Technology Thane – 400 615 
+ 
+ 
+CERTIFICATE 
+This is to certify that the requirements for the project report entitled ‘Churn Modelling using XGBoost’ have been successfully completed by the following students: 
+	Name 	Roll No. 
+Kartik Parmar 	 		66
+Pratham Patange			67
+	Niraj Patel 	    	68 
+ 
+ 
+in partial fulfillment of the course AI For Finance and Banking Applications in CSE-AIML(VIII SEM) 
+of Mumbai University in the Department of CSE-AIML A. P. Shah Institute of Technology, Thane during 
+the Academic Year 2025 – 2026 
+
+(Name of Subject Incharge) 
+Subject Incharge 
+
+
+
+
+
+
+
+
+
+
+Department of CSE-AIML 
+                                   A. P. Shah Institute of Technology Thane – 400 615 
+ 
+ 
+ 
+PROJECT APPROVAL 
+ 
+ 
+This project entitled “Churn Modelling using XGBoost” by Kartik Parmar, Pratham Patange, and Niraj Patel are approved for the course AIFB in CSE-AIML(SEM VIII) of Mumbai University in the Department of CSE-AIML. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Subject Incharge: 
+ 
+ 
+
+ 
+ 
+ 
+Date: 
+ 
+Place: Thane 
+ 
+ 
+
+Department of CSE-AIML 
+                                     A. P. Shah Institute of Technology Thane - 400 615 
+ 
+ 
+ 
+DECLARATION 
+ 
+We declare that this written submission for AI For Finance and Banking Applications mini project entitled “Churn Modelling using XGBoost” represents our ideas in our own words and where others' ideas or words have been included, we have adequately cited and referenced the original sources. We also declare that we have adhered to all principles of academic honesty and integrity and have not misrepresented or fabricated or falsified any ideas / data / fact / source in our submission. We understand that any violation of the above will cause disciplinary action by the institute and also evoke penal action from the sources which have not been properly cited or from whom prior permission has not been taken when needed. 
+Project Group Members: 
+ 
+Student 1 Name & Sign: 
+ 
+
+Student 2 Name & Sign: 
+ 
+
+Student 3 Name & Sign: 
+ 
+
+ Date: 
+
+ Place: 
+Table of Contents
+ 
+ 
+
+Abstract  
+ 
+Customer churn prediction is a critical task in the banking and financial sector, as retaining existing customers is more cost-effective than acquiring new ones. This project focuses on developing a machine learning model using Extreme Gradient Boosting (XGBoost) to predict whether a customer will leave a bank or continue using its services. The dataset used for this study is the Churn Modelling dataset from Kaggle, which contains customer demographic and financial information.
+The proposed system applies data preprocessing, feature encoding, and model training using the XGBoost algorithm to improve prediction accuracy. Various evaluation metrics such as accuracy, precision, recall, and F1-score are used to assess model performance. The model helps financial institutions identify potential churn customers and take preventive actions.
+This project aligns with Sustainable Development Goal (SDG) 8: Decent Work and Economic Growth, as it supports business sustainability and customer retention strategies in the banking sector.
+
+
+
+
+
+
+
+
+
+      					 List of Figures 
+ 
+ 
+
+
+List of Tables
+ 
+ 
+
+Chapter 1  
+Introduction
+1.1 Fundamentals
+Customer churn refers to the loss of clients or customers who stop doing business with a company. In the banking sector, churn can occur when customers close their accounts or switch to competing institutions. Predicting churn is essential because it allows organizations to proactively address customer dissatisfaction and improve retention.
+Machine learning has emerged as a powerful tool for churn prediction, as it can analyze large volumes of customer data and identify hidden patterns. Various classification algorithms are used for this purpose, including Logistic Regression, Decision Trees, Random Forest, and Gradient Boosting.
+XGBoost (Extreme Gradient Boosting) is an advanced implementation of gradient boosting that provides high performance and efficiency. It works by combining multiple weak learners (decision trees) into a strong predictive model. It also includes regularization techniques to prevent overfitting and improve generalization..
+1.2 Objectives
+The objective of this project is as follows: 
+To analyze customer data and identify factors influencing churn. 
+To implement the XGBoost algorithm for churn prediction.
+To evaluate model performance using standard metrics.
+To preprocess and transform raw data into a usable format.
+To compare predicted and actual churn outcomes.
+1.3 Scope  
+This project can be used in:
+Banking sector for customer retention 
+Telecom and subscription services 
+Insurance and financial analytics 
+Business decision-making systems
+
+1.4 Organization of the Report 
+Chapter 1 introduces the concept of churn prediction and objectives. Chapter 2 discusses existing literature and techniques. Chapter 3 explains implementation and methodology. Chapter 4 presents inputs, outputs, and evaluation metrics. Chapter 5 concludes the project with future scope.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Chapter 2 
+Literature Survey 
+2.1 Introduction 
+The text in each section will be of the following format (Times New Roman 12, Justified, Line spacing 1.5). The same format is to be followed for all sections and subsections. 
+ 
+Put short description of the topic 
+ 
+ 
+ 
+2.2 Literature Review 
+Put review of each paper in detail minimum 5 papers 
+ 
+ 
+ 
+2.3 Literature Summary 
+ 
+Table 2.3 Literature survey summary 
+Chapter 3 
+Implementation Details 
+3.1 Overview 
+3.1.1 Existing Methodology and Systems 
+3.1.2 Proposed Methodology and System 
+3.2 Implementation Details 
+                           (ADD SCREENSHOTS OF IMPLEMENTATION) 
+ 
+3.2.1 Methodology 
+Steps followed:
+Data Collection (Kaggle dataset) 
+Data Preprocessing 
+Removing irrelevant columns 
+Encoding categorical variables 
+Feature Selection 
+Train-Test Split 
+Model Training using XGBoost 
+Prediction 
+Evaluation 
+
+ 
+3.2.2 Details of packages, data set
+Dataset Features:
+Credit Score 
+Geography 
+Gender 
+Age 
+Balance 
+Number of Products 
+Estimated Salary 
+Libraries Used:
+NumPy 
+Pandas 
+Matplotlib 
+Scikit-learn 
+XGBoost 
+
+ 	
+Chapter 4 
+Project Inputs and Outputs 
+ 
+4.1 Inputs Details 
+ Input data includes customer details such as:
+Age 
+Balance 
+Credit Score 
+Gender 
+Geography 
+
+ 
+4.2 Evaluation Parameters Details
+The model is evaluated using:
+Accuracy – Overall correctness 
+Precision – Correct positive predictions 
+Recall – Ability to detect churn 
+F1 Score – Balance between precision and recall 
+Confusion Matrix – Classification performance
+ 
+ 
+4.3 Output Details and Screenshots 
+Chapter 5 
+Summary and Future Scope 
+5.1 Summary
+This project presents an effective approach for predicting customer churn using the XGBoost algorithm, which is one of the most powerful ensemble learning techniques available today. The study begins with understanding the importance of customer retention in the banking sector, where losing customers can significantly impact profitability and long-term growth. Using the Churn Modelling dataset, various customer attributes such as demographic information, financial details, and account activity were analyzed to identify patterns associated with churn behavior.
+The implementation process involved multiple stages, including data preprocessing, feature selection, encoding of categorical variables, and splitting the dataset into training and testing sets. The XGBoost model was then trained on the processed data, leveraging its ability to handle complex relationships and improve prediction accuracy through gradient boosting techniques. The model was evaluated using standard performance metrics such as accuracy, precision, recall, F1-score, and confusion matrix, which provided a comprehensive understanding of its effectiveness.
+The results obtained from the model demonstrate that XGBoost performs significantly better than traditional machine learning algorithms in terms of both accuracy and reliability. It successfully identifies customers who are likely to churn, enabling businesses to take proactive measures such as personalized offers, improved services, and targeted marketing strategies. Overall, this project highlights the importance of machine learning in solving real-world business problems and provides a scalable solution that can be implemented in financial institutions for better decision-making and customer relationship management.
+ 
+ 
+5.2 Future Scope
+The future scope of this project is extensive and offers multiple opportunities for improvement and real-world application. One of the major enhancements can be the integration of deep learning models such as Artificial Neural Networks (ANN) or Recurrent Neural Networks (RNN), which may further improve prediction accuracy by capturing more complex patterns in customer behavior. Additionally, hyperparameter tuning techniques such as Grid Search or Random Search can be applied to optimize the XGBoost model and achieve better performance. The system can also be deployed as a web-based application using frameworks like Flask or Streamlit, allowing businesses to use the model in real time for decision-making. Furthermore, incorporating real-time data streams and updating the model dynamically can make the system more adaptive and efficient. Another potential improvement is the integration of this model with Customer Relationship Management (CRM) systems, enabling automated alerts and personalized retention strategies. Expanding the dataset to include more diverse and real-world customer data can also enhance the robustness of the model. Overall, this project can evolve into a complete intelligent system that supports proactive customer retention and strategic business planning. 
+References 
+ 
+ 
